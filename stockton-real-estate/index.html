@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockton area homes</title>
+<meta name="claude:search" content="Real estate website for Stockton, California and nearby San Joaquin County towns. Visitors search and save sample home listings, compare towns, estimate a monthly payment or sale proceeds, and write to the agent. Illustrated Delta waterfront at golden hour in teal, yellow and cherry red. Also a realtor site, property listings page or brokerage homepage.">
+<meta name="description" content="Homes for sale in Stockton, Lodi, Manteca, Lathrop, Tracy, Mountain House, Ripon, Escalon and Linden, California.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Rokkitt:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b2023);--ink:light-dark(#10282b,#eef6f2);--soft:light-dark(#4a5f61,#a9c0bf);--line:light-dark(#cfdcda,#2b484b);
+--panel:light-dark(#fff,#122d31);--teal:light-dark(#0d5f66,#0e4449);--link:light-dark(#0d5f66,#86d3d3);--red:#c41e3d;--sun:light-dark(#ffd25e,#14383d);
+--sky1:light-dark(#ffcf57,#0d2b38);--sky2:light-dark(#ffe9b0,#3d5a68);--hill1:light-dark(#d9b98a,#36566a);--hill2:light-dark(#a9a878,#274a55);
+--levee:light-dark(#5d8a4a,#1f4a3c);--levee2:light-dark(#457238,#173a30);--w1:light-dark(#3fa3a5,#1d5e68);--w2:light-dark(#0d5f66,#0e4449);
+--wall:light-dark(#fff8e6,#c9c7b4);--shade:light-dark(#dccfae,#8f9a91);--glass:light-dark(#2f7f88,#ffd978)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5vw,76px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:Rokkitt,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,52px);font-weight:800;max-width:15em}
+h2{font-size:clamp(32px,4vw,44px);font-weight:800}
+h3{font-size:24px;font-weight:700}
+p{margin:0;max-width:66ch}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button,.btn{font:700 16px Figtree,system-ui,sans-serif;min-height:44px;padding:10px 20px;border:0;border-radius:6px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.plain{background:none;color:var(--link);border:1.5px solid currentColor}
+label{display:grid;gap:4px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Figtree,system-ui,sans-serif;width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+
+header{position:sticky;top:0;z-index:5;background:var(--teal);color:#fff;padding:8px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:4px 24px}
+header a{color:#fff;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+header .logo{font:800 25px Rokkitt,Georgia,serif;margin-right:auto}
+header a:not(.logo):hover{text-decoration:underline}
+
+.hero{background:linear-gradient(var(--sky1),var(--sky2) 78%);padding-top:clamp(28px,4vw,56px)}
+.hero .in{padding-inline:max(5vw,16px);max-width:1380px;display:grid;gap:16px}
+.hero p{font-size:18px;max-width:54ch}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:12px;align-items:end;background:var(--panel);padding:16px;border-radius:10px;max-width:860px;margin-top:6px}
+.hero svg{display:block;width:100%;height:clamp(250px,33vw,460px);margin-top:-8px}
+
+.bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:22px 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.note{font-size:14px;color:var(--soft)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:30px 24px;margin-top:20px}
+.home{position:relative}
+.home svg,.home img,dialog svg,dialog img{display:block;width:100%;aspect-ratio:400/250;object-fit:cover;border-radius:10px}
+.home h3{margin:12px 0 2px;font-size:22px}
+.home h3 button{all:unset;cursor:pointer}
+.home h3 button::after{content:"";position:absolute;inset:0;border-radius:10px}
+.home h3 button:focus-visible::after{outline:3px solid var(--red);outline-offset:3px}
+.price{font:800 28px/1 Rokkitt,Georgia,serif}
+.heart{position:absolute;z-index:1;top:10px;right:10px;width:44px;padding:0;border-radius:50%;background:#fff}
+.heart svg{width:24px;aspect-ratio:1;border-radius:0;fill:none;stroke:#c41e3d;stroke-width:2}
+.heart[aria-pressed=true] svg{fill:#c41e3d}
+.none{grid-column:1/-1;padding:40px 0;display:grid;gap:14px;justify-items:start}
+
+.water{background:var(--teal);color:#fff}
+.water p,.water .note{color:#dcefed}
+#towns{margin-top:26px}
+.town{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.5fr) 104px;gap:6px 26px;align-items:center;padding:16px 0;border-top:1px solid #ffffff45}
+.dist{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.dist i{display:block;height:12px;border-radius:6px;background:#ffd25e;flex:none}
+.town button{background:#fff;color:#0d5f66;padding-inline:16px}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
+.big{font:800 52px/1 Rokkitt,Georgia,serif;color:var(--red);font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .big{color:#ff8a9c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#ff8a9c}}
+.parts{display:grid;gap:8px;margin:16px 0}
+.parts div{display:grid;grid-template-columns:130px minmax(0,1fr) 84px;gap:10px;align-items:center;font-size:15px}
+.parts i{display:block;height:14px;background:var(--link);border-radius:3px;min-width:2px}
+.parts b{text-align:right;font-variant-numeric:tabular-nums}
+
+.know{background:var(--sun)}
+.know dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin:28px 0 0}
+.know dt{font:700 24px/1.1 Rokkitt,Georgia,serif;margin-bottom:6px}.know dd{margin:0}
+
+form.write{display:grid;gap:14px}
+#sent{white-space:pre-wrap;border:1.5px solid var(--line);border-radius:8px;padding:14px;overflow-wrap:anywhere}
+.steps{padding-left:1.3em;margin:20px 0;display:grid;gap:12px}
+.steps li::marker{font-weight:700}
+footer{background:var(--teal);color:#fff;font-size:15px}footer a{color:#fff}
+footer .logo{font:800 28px Rokkitt,Georgia,serif}footer p+p{margin-top:10px}
+
+dialog{border:0;border-radius:14px;padding:20px;width:min(760px,calc(100vw - 24px));max-height:92dvh;overflow:auto;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#04181bcc}
+dialog>svg,dialog>img{height:min(36vh,340px);aspect-ratio:auto}
+dialog .body{display:grid;gap:14px;margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.facts dt{font-size:14px;color:var(--soft)}.facts dd{margin:0;font-weight:700}
+
+@media(max-width:860px){
+.find,.bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+.know dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.town{grid-template-columns:minmax(0,1fr) auto}.town p{grid-column:1/-1}.town .dist{grid-column:1/-1;grid-row:2}.town button{grid-column:2;grid-row:1}}
+@media(max-width:700px){.two,.know dl{grid-template-columns:minmax(0,1fr)}header .opt{display:none}header .in{gap:16px}header .logo{font-size:21px}}
+@media(max-width:420px){.parts div{grid-template-columns:104px minmax(0,1fr) 70px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><nav class="in" aria-label="Main">
+<a class="logo" href="#top">Tule House Realty</a>
+<a href="#homes">Homes</a><a class="opt" href="#areas">Areas</a><a class="opt" href="#costs">Costs</a><a class="opt" href="#local">Local tips</a><a href="#contact">Contact</a>
+</nav></header>
+
+<main id="top">
+<section class="hero">
+<div class="in">
+<h1>Homes in Stockton and the towns around it</h1>
+<p>Delta waterfront, downtown bungalows, Lodi vineyards and new builds near the Altamont. Start with where and how much.</p>
+<form class="find" id="find">
+<label>Area<select id="h-area"></select></label>
+<label>Top price<select id="h-price"></select></label>
+<label>Bedrooms<select id="h-beds"></select></label>
+<button>Show homes</button>
+</form>
+</div>
+<svg viewBox="0 0 1400 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: homes with docks along a Delta channel at golden hour, Mount Diablo in the distance">
+<defs>
+<linearGradient id="wg" x2="0" y2="1"><stop stop-color="var(--w1)"/><stop offset="1" stop-color="var(--w2)"/></linearGradient>
+<g id="reed"><path d="M0 0C4-60 2-100 12-150M14 0C14-70 24-110 40-140M-12 0C-16-50-22-90-38-122M26 0C34-40 50-70 66-90" fill="none" stroke="var(--levee2)" stroke-width="6" stroke-linecap="round"/><path d="M12-152v-34M40-142l8-30M-38-124l-8-28" stroke="#8a4b2a" stroke-width="11" stroke-linecap="round"/></g>
+<g id="oak"><path d="M-7 0C-4-30-12-50-26-66L-18-70C-6-56 0-58 4-84L12-82C8-56 14-52 30-66L36-60C18-44 10-30 12 0Z" fill="#6b4a33"/><path d="M-72-70C-84-104-50-122-36-118C-26-150 26-152 38-122C66-126 84-98 68-72C50-54 24-66 4-62C-20-52-56-52-72-70Z" fill="var(--levee2)"/><path d="M-60-92C-56-112-36-114-28-108C-16-138 20-138 30-114C6-122-8-106-18-96C-34-102-48-100-60-92Z" fill="var(--levee)"/></g>
+</defs>
+<circle cx="1010" cy="128" r="58" fill="#fff6d8"/>
+<path d="M0 262C140 240 250 214 360 176C420 154 452 118 486 112C512 108 528 128 548 124C590 128 640 180 740 208C900 246 1100 236 1400 250V330H0Z" fill="var(--hill1)"/>
+<path d="M486 112C512 108 528 128 548 124C590 128 640 180 740 208C660 200 610 190 560 160C530 142 510 134 486 112Z" fill="#fff" opacity=".22"/>
+<path d="M0 282C260 250 420 268 640 256S1120 262 1400 272V330H0Z" fill="var(--hill2)"/>
+<use href="#oak" x="130" y="296"/><use href="#oak" transform="translate(1290 298) scale(1.2)"/><use href="#oak" transform="translate(655 292) scale(.8)"/>
+<!-- craftsman -->
+<g transform="translate(250 176)"><path d="M10 50H170V124H10Z" fill="var(--wall)"/><path d="M120 50H170V124H120Z" fill="var(--shade)"/><path d="M-8 54L62 4H134L188 54Z" fill="#a33a35"/><path d="M62 4L36 54H-8Z" fill="#c75a4a"/><path d="M24 78H62V104H24ZM130 78H156V104H130Z" fill="var(--glass)"/><path d="M78 74H106V124H78Z" fill="#0d5f66"/><path d="M130 12V-12H146V24Z" fill="#8a4b2a"/></g>
+<!-- two story -->
+<g transform="translate(745 128)"><path d="M0 48H120V170H0Z" fill="#f0b9a0"/><path d="M120 92H230V170H120Z" fill="var(--wall)"/><path d="M120 92H150V170H120Z" fill="var(--shade)"/><path d="M-14 52L60-6L134 52Z" fill="#2f5257"/><path d="M118 96L136 64H226L246 96Z" fill="#436c71"/><path d="M18 66H50V94H18ZM70 66H102V94H70ZM18 116H50V150H18ZM146 112H216V152H146Z" fill="var(--glass)"/><path d="M72 114H100V170H72Z" fill="#c41e3d"/><path d="M181 112V152" stroke="var(--wall)" stroke-width="4"/></g>
+<!-- spanish -->
+<g transform="translate(1040 172)"><path d="M0 46H170V126H0Z" fill="#fff3d6"/><path d="M118 20H170V126H118Z" fill="var(--shade)"/><path d="M-10 48L10 26H118V48Z" fill="#d06a42"/><path d="M108 24L144 0L182 24Z" fill="#b65232"/><path d="M20 126V90a19 19 0 0 1 38 0V126ZM72 102V82a14 14 0 0 1 28 0V102ZM132 76V56a12 12 0 0 1 24 0V76Z" fill="var(--glass)"/></g>
+<path d="M0 292C200 284 420 298 700 294S1200 288 1400 296V350H0Z" fill="var(--levee)"/>
+<path d="M0 320C260 306 520 326 760 318S1180 312 1400 322V350H0Z" fill="var(--levee2)"/>
+<path d="M0 336H1400V440H0Z" fill="url(#wg)"/>
+<g fill="#ffe9b0" opacity=".55"><path d="M930 346H1090V351H930ZM960 362H1060V367H960ZM900 382H1120V387H900ZM975 402H1050V407H975Z"/></g>
+<g fill="#fff" opacity=".25"><path d="M250 360H410V364H250ZM300 380H380V384H300ZM740 358H850V362H740Z"/></g>
+<g fill="#7a5238"><path d="M352 326H374L386 368H340ZM300 366H430V376H300ZM312 376h8v22h-8zM412 376h8v22h-8zM864 324H884L894 362H854ZM820 360H930V369H820ZM830 369h7v20h-7zM914 369h7v20h-7z"/></g>
+<!-- boat -->
+<g transform="translate(560 372)"><path d="M0 0H118C112 20 100 26 88 26H22C10 26 4 14 0 0Z" fill="#fff"/><path d="M3 9H115L111 16H7Z" fill="#c41e3d"/><path d="M54 0V-148H59V0Z" fill="#6b4a33"/><path d="M63-142C96-96 106-50 108-12H63Z" fill="#fff8e6"/><path d="M50-128C34-80 20-44 8-12H50Z" fill="#f0b9a0"/><path d="M12 32H104V36H12Z" fill="#fff" opacity=".4"/></g>
+<use href="#reed" x="70" y="446"/><use href="#reed" transform="translate(170 452) scale(.75)"/><use href="#reed" transform="translate(1330 450) scale(-1.05 1.05)"/><use href="#reed" transform="translate(1210 454) scale(.7)"/>
+</svg>
+</section>
+
+<section class="band" id="homes"><div class="in">
+<h2>Homes for sale</h2>
+<p class="note">Sample listings with illustrations, for layout only. None of these homes is real or for sale.</p>
+<div class="bar">
+<label>Area<select id="f-area"></select></label>
+<label>Type<select id="f-type"></select></label>
+<label>Top price<select id="f-price"></select></label>
+<label>Bedrooms<select id="f-beds"></select></label>
+<label>Sort by<select id="f-sort"><option value="up">Price, low to high</option><option value="down">Price, high to low</option><option value="size">Largest first</option></select></label>
+</div>
+<div class="row"><strong id="count" aria-live="polite"></strong><span class="row"><button class="plain" id="saved" aria-pressed="false">Saved (0)</button><button class="plain" id="clear">Clear filters</button></span></div>
+<div id="list"></div>
+</div></section>
+
+<section class="band water" id="areas"><div class="in">
+<h2>Nine places to live, measured from downtown Stockton</h2>
+<p style="margin-top:12px">Approximate driving miles. Check your own commute at the hour you’d drive it, because I-5, Highway 99 and I-205 change a lot by time of day.</p>
+<div id="towns"></div>
+</div></section>
+
+<section class="band" id="costs"><div class="in two">
+<div>
+<h2>What it costs each month</h2>
+<div class="fields">
+<label>Home price ($)<input id="m-price" type="number" min="0" step="5000" value="450000"></label>
+<label>Down payment (%)<input id="m-down" type="number" min="0" max="100" step="1" value="10"></label>
+<label>Interest rate (%)<input id="m-rate" type="number" min="0" max="25" step="0.05" value="6.5"></label>
+<label>Loan length<select id="m-years"><option value="30">30 years</option><option value="15">15 years</option></select></label>
+<label>Property tax (% a year)<input id="m-tax" type="number" min="0" step="0.05" value="1.2"></label>
+<label>Insurance ($ a month)<input id="m-ins" type="number" min="0" step="10" value="150"></label>
+<label style="grid-column:1/-1">HOA and Mello-Roos ($ a month)<input id="m-hoa" type="number" min="0" step="10" value="0"></label>
+</div>
+<div class="big" id="m-total" aria-live="polite"></div>
+<div class="parts" id="m-parts"></div>
+<p class="note" id="m-note"></p>
+</div>
+<div>
+<h2>What you’d keep when you sell</h2>
+<div class="fields">
+<label>Sale price ($)<input id="s-price" type="number" min="0" step="5000" value="450000"></label>
+<label>Loan still owed ($)<input id="s-owe" type="number" min="0" step="5000" value="240000"></label>
+<label>Agent fees (%)<input id="s-fee" type="number" min="0" max="20" step="0.25" value="5"></label>
+<label>Escrow, title, transfer tax (%)<input id="s-close" type="number" min="0" max="20" step="0.25" value="1.5"></label>
+<label style="grid-column:1/-1">Repairs and buyer credits ($)<input id="s-fix" type="number" min="0" step="500" value="5000"></label>
+</div>
+<div class="big" id="s-total" aria-live="polite"></div>
+<div class="parts" id="s-parts"></div>
+<p class="note">Agent fees are negotiable and not set by law. Income tax on any gain isn’t included.</p>
+</div>
+</div></section>
+
+<section class="band know" id="local"><div class="in">
+<h2>Ask these before you make an offer here</h2>
+<dl>
+<div><dt>Is it in a flood zone?</dt><dd>Parts of Stockton and Lathrop sit behind Delta levees. Look up the address on FEMA’s flood map and get a flood insurance quote before you remove contingencies.</dd></div>
+<div><dt>Is there a Mello-Roos tax?</dt><dd>Many newer tracts in Mountain House, Lathrop, Tracy and Manteca carry special assessments on top of the base property tax. Ask for the current tax bill.</dd></div>
+<div><dt>Who owns the solar?</dt><dd>Leased panels usually have to transfer to you, payments included. Get the contract early, since your lender will want it too.</dd></div>
+<div><dt>Well and septic, or city service?</dt><dd>Country homes around Linden, Escalon and Lodi often have their own. Test the water, the flow rate and the septic tank.</dd></div>
+<div><dt>Who looks after the dock?</dt><dd>On the water, check the dock’s permits, the condition of the pilings and bulkhead, and who pays for dredging and levee upkeep.</dd></div>
+<div><dt>Can you use down payment help?</dt><dd>CalHFA runs statewide programs for eligible buyers, and some cities add their own. Funds open and close, so ask a lender what’s available now.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="contact"><div class="in two">
+<div>
+<h2>Tell us what you’re looking for</h2>
+<ol class="steps">
+<li><strong>Talk.</strong> Your budget, timing and the places you’re considering.</li>
+<li><strong>Look.</strong> Tour homes, or walk through yours to plan the sale.</li>
+<li><strong>Decide.</strong> Compare recent nearby sales before naming a price.</li>
+<li><strong>Close.</strong> Inspections, loan and escrow, often 30 to 45 days.</li>
+</ol>
+<p>Call or text <strong>(209) 555-0142</strong><br>hello@example.com</p>
+<p class="note">Sample contact details.</p>
+</div>
+<form class="write" id="write">
+<label>Name<input id="c-name" autocomplete="name" required></label>
+<label>Email or phone<input id="c-reach" required></label>
+<label>I want to<select id="c-goal"><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option><option>Ask a question</option></select></label>
+<label>Message<textarea id="c-msg" rows="5" required></textarea></label>
+<button>Send message</button>
+<div id="result" role="status" hidden><p id="status" style="margin-bottom:10px"></p><div id="sent"></div><button type="button" class="plain" id="copy" style="margin-top:10px">Copy message</button></div>
+</form>
+</div></section>
+</main>
+
+<footer class="band"><div class="in two">
+<div><div class="logo">Tule House Realty</div><p>Serving Stockton and San Joaquin County, California.</p><p>Placeholder business name. Brokerage name and California DRE license number go here before launch.</p></div>
+<div><p><strong>Equal Housing Opportunity.</strong> We follow federal and California fair housing law and welcome every buyer, seller and renter.</p><p>Estimates on this page are for planning only and are not a loan offer, appraisal or tax advice.</p><p><a href="#homes">Homes</a> · <a href="#areas">Areas</a> · <a href="#costs">Costs</a> · <a href="#contact">Contact</a></p></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="d-title"></dialog>
+
+<script>
+{
+/* ---------- EDIT THESE ---------- */
+// Form service address (Formspree or similar). Empty = form shows the message to copy and says it was not sent.
+const FORM_ENDPOINT = '';
+// Add photo:'photos/file.jpg' to a listing to replace its illustration.
+const HOMES = [
+ {id:1,name:'Lincoln Village ranch',area:'Stockton',type:'House',price:439000,beds:3,baths:2,sqft:1480,year:1962,lot:'6,500 sq ft',art:'ranch',wall:'#f6e7c4',roof:'#7b5a48',sky:'#bfe3e6',text:'Single-level home with a covered patio, updated kitchen and a two-car garage.'},
+ {id:2,name:'Brookside home by the lake',area:'Stockton',type:'House',price:715000,beds:4,baths:3,sqft:2650,year:1994,lot:'7,800 sq ft',art:'two',wall:'#f0c9ae',roof:'#3d5f64',sky:'#ffe09a',text:'Two-story home with a downstairs bedroom, three-car garage and a fenced garden.'},
+ {id:3,name:'Delta waterfront with dock',area:'Stockton',type:'Waterfront',price:899000,beds:4,baths:3,sqft:2890,year:1986,lot:'8,200 sq ft',art:'water',wall:'#fff6df',roof:'#a33a35',sky:'#ffcfa8',text:'Private dock on a deep-water channel, with decks on both floors facing west.'},
+ {id:4,name:'Magnolia District craftsman',area:'Stockton',type:'House',price:389000,beds:3,baths:1,sqft:1390,year:1918,lot:'5,000 sq ft',art:'craft',wall:'#a9c4a0',roof:'#6b3f35',sky:'#fbe6b8',text:'Original built-ins, a deep front porch and a detached garage off the alley.'},
+ {id:5,name:'Quail Lakes condo',area:'Stockton',type:'Condo',price:259000,beds:2,baths:2,sqft:1040,year:1981,lot:'Shared grounds',art:'condo',wall:'#e7d3c0',roof:'#4d6a5e',sky:'#c8e6df',text:'Upstairs unit with a balcony, in-unit laundry, community pool and covered parking.'},
+ {id:6,name:'Lodi vineyard farmhouse',area:'Lodi',type:'Acreage',price:1180000,beds:4,baths:3,sqft:2740,year:1936,lot:'5 acres',art:'farm',wall:'#ffffff',roof:'#8b2f3a',sky:'#ffd98a',text:'Restored farmhouse with a barn, private well and about three acres of old zinfandel vines.'},
+ {id:7,name:'Downtown Lodi Spanish cottage',area:'Lodi',type:'House',price:519000,beds:3,baths:2,sqft:1420,year:1929,lot:'5,600 sq ft',art:'spanish',wall:'#fff0d2',roof:'#c8633d',sky:'#bfe3e6',text:'Arched windows, hardwood floors and a shaded courtyard a few blocks from School Street.'},
+ {id:8,name:'Manteca two-story with pool',area:'Manteca',type:'House',price:629000,beds:4,baths:3,sqft:2380,year:2006,lot:'6,900 sq ft',art:'two',wall:'#d9d3b4',roof:'#6d4c40',sky:'#cbe8ea',text:'Open kitchen, loft and a pebble-finish pool. Solar panels are owned.'},
+ {id:9,name:'River Islands new build',area:'Lathrop',type:'House',price:698000,beds:4,baths:3,sqft:2310,year:2025,lot:'4,800 sq ft',art:'two',wall:'#f7f4ea',roof:'#2c4549',sky:'#ffd9b8',text:'Newly built home with a flexible downstairs room, near the lake trails.'},
+ {id:10,name:'Tracy single-level',area:'Tracy',type:'House',price:685000,beds:3,baths:2,sqft:1790,year:1999,lot:'6,200 sq ft',art:'ranch',wall:'#e9c9a8',roof:'#54666a',sky:'#ffe6a6',text:'High ceilings, a remodeled main bath and quick access to I-205.'},
+ {id:11,name:'Mountain House five-bedroom',area:'Mountain House',type:'House',price:1040000,beds:5,baths:4,sqft:3180,year:2017,lot:'5,700 sq ft',art:'two',wall:'#cfdcd6',roof:'#5a3a3a',sky:'#f9d7c0',text:'Two main suites, an upstairs laundry room and an office by the front door.'},
+ {id:12,name:'Linden orchard ranch',area:'Linden',type:'Acreage',price:865000,beds:3,baths:2,sqft:2050,year:1974,lot:'3.2 acres',art:'orchard',wall:'#fbe9cd',roof:'#5c4a3c',sky:'#cfeae4',text:'Brick ranch home with cherry trees, a shop building, well and septic.'},
+ {id:13,name:'Ripon corner-lot home',area:'Ripon',type:'House',price:745000,beds:4,baths:2,sqft:2160,year:2002,lot:'9,100 sq ft',art:'ranch',wall:'#f3ead8',roof:'#87402f',sky:'#ffd6a0',text:'Wide corner lot with side-yard parking, a patio cover and mature shade trees.'},
+ {id:14,name:'Escalon bungalow',area:'Escalon',type:'House',price:475000,beds:3,baths:2,sqft:1350,year:1948,lot:'7,400 sq ft',art:'craft',wall:'#f2d58b',roof:'#3f6066',sky:'#d2ebea',text:'Updated wiring and roof, a big back yard and a workshop behind the house.'}
+];
+const TOWNS = [
+ ['Stockton',0,'Delta channels to the west, 1900s streets downtown and newer tracts to the north. Widest range of prices and home types.'],
+ ['Lathrop',10,'On the San Joaquin River. Mostly newer homes, including River Islands. Shares an ACE commuter rail stop with Manteca.'],
+ ['Linden',12,'Small farm community known for cherries and walnuts. Older homes on larger lots and acreage.'],
+ ['Lodi',14,'Wine country with a brick-arched downtown, early 1900s cottages and vineyard properties at the edges.'],
+ ['Manteca',14,'Where Highways 99 and 120 meet. Ranch homes near the center, new subdivisions to the south.'],
+ ['Ripon',20,'Almond town on the Stanislaus River. Small center with larger suburban lots.'],
+ ['Tracy',20,'By I-205 and I-580, on the Bay Area side of the county. ACE rail stop and a historic downtown.'],
+ ['Escalon',22,'Small farm town in the county’s southeast corner, with older homes and country parcels.'],
+ ['Mountain House',25,'Planned community that became a city in 2024. Nearly all homes were built since 2003.']
+];
+/* -------------------------------- */
+
+const $=i=>document.getElementById(i), usd=n=>(n<0?'−':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const opts=(id,a)=>$(id).innerHTML=a.map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+const areas=[['','All areas'],...TOWNS.map(t=>[t[0],t[0]])], prices=[['','Any price'],...[300,400,500,600,700,800,1000].map(k=>[k*1000,usd(k*1000)])], beds=[['','Any'],[2,'2 or more'],[3,'3 or more'],[4,'4 or more'],[5,'5 or more']];
+opts('h-area',areas);opts('f-area',areas);opts('h-price',prices);opts('f-price',prices);opts('h-beds',beds);opts('f-beds',beds);
+opts('f-type',[['','All types'],['House','House'],['Condo','Condo'],['Waterfront','Waterfront'],['Acreage','Acreage']]);
+
+function art(h){
+ if(h.photo)return `<img src="${h.photo}" alt="${h.name}" loading="lazy">`;
+ const g='#2f7f88',w=(x,y,a=34,b=28)=>`<path d="M${x-3} ${y-3}h${a+6}v${b+6}h${-a-6}z" fill="#fff"/><path d="M${x} ${y}h${a}v${b}h${-a}z" fill="${g}"/><path d="M${x} ${y+b}L${x+a*.6} ${y}H${x+a}L${x+a*.4} ${y+b}Z" fill="#fff" opacity=".25"/>`;
+ const r=(d,f=h.roof)=>`<path d="${d}" fill="${f}"/>`, dark=d=>`<path d="${d}" fill="#10282b" opacity=".16"/>`;
+ const door=(x,y,b)=>r(`M${x} ${y}h24v${b}h-24z`,'#c41e3d'), gar=(x,y)=>r(`M${x} ${y}h78v44h-78z`,'#fff')+`<path d="M${x} ${y+15}h78M${x} ${y+30}h78" stroke="#c9d3cf" stroke-width="2"/>`;
+ const tree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-4 0V-50H4V0Z" fill="#6b4a33"/><path d="M-36-48C-44-74-24-92-10-90C2-108 34-96 32-76C46-62 34-42 18-42C2-34-28-32-36-48Z" fill="#4d7d42"/><path d="M-28-64C-24-82-10-84-4-80C8-94 24-88 24-78C6-82-8-68-28-64Z" fill="#79a860"/></g>`;
+ const A={
+ ranch:()=>tree(52,202,1.2)+r('M84 140H330V204H84Z',h.wall)+dark('M222 140H330V204H222Z')+r('M68 142L104 98H312L346 142Z')+dark('M68 142H346V150H68Z')+w(106,158,42)+door(168,156,48)+gar(238,160),
+ two:()=>tree(350,202,1.3)+r('M70 92H206V204H70Z',h.wall)+r('M206 138H316V204H206Z',h.wall)+dark('M206 138H316V204H206Z')+r('M56 96L138 40L220 96Z')+r('M200 140L222 108H306L330 140Z')+dark('M70 96H206V103H70Z')+w(88,112)+w(152,112)+w(88,162)+door(156,156,48)+gar(222,160),
+ craft:()=>tree(345,202,1.2)+r('M92 130H296V204H92Z',h.wall)+r('M66 134L194 62L322 134Z')+r('M118 134L194 88L270 134Z',h.wall)+dark('M92 134H296V146H92Z')+w(178,106,32,20)+r('M98 134h16v70h-16zM274 134h16v70h-16z','#fff')+w(128,156)+door(182,154,50)+w(224,156),
+ spanish:()=>tree(54,202,1.1)+r('M92 120H320V204H92Z',h.wall)+r('M238 84H320V204H238Z',h.wall)+dark('M238 84H320V204H238Z')+r('M78 124L104 96H238V124Z')+r('M226 88L279 56L332 88Z')+r('M116 176V154a18 18 0 0 1 36 0V176ZM262 130V114a17 17 0 0 1 34 0V130ZM262 186V164a17 17 0 0 1 34 0V186Z',g)+r('M180 204V160a17 17 0 0 1 34 0V204Z','#8a4b2a'),
+ condo:()=>tree(40,202)+r('M76 70H326V204H76Z',h.wall)+dark('M201 70H326V204H201Z')+r('M64 52H338V72H64Z')+[92,162,220,282].map(x=>w(x,88,30,28)).join('')+r('M84 126H190V134H84ZM212 126H318V134H212Z','#fff')+w(92,154,30,30)+door(140,154,50)+w(220,154,30,30)+door(268,154,50),
+ farm:()=>r('M282 118H372V190H282Z','#a33a35')+r('M274 120L327 82L380 120Z','#70252b')+r('M312 146h30v44h-30z','#fff')+r('M84 96H230V196H84Z',h.wall)+dark('M180 96H230V196H180Z')+r('M70 100L157 46L244 100Z')+r('M64 150H250V160H64Z')+w(104,112)+w(174,112)+r('M70 160h7v38h-7zM236 160h7v38h-7z','#fff')+w(94,166,30,22)+door(146,160,38)+w(188,166,30,22),
+ water:()=>tree(54,178,1.1)+r('M96 66H300V178H96Z',h.wall)+dark('M220 66H300V178H220Z')+r('M80 70L130 28H268L316 70Z')+[112,168,238].map(x=>w(x,82,42,26)+w(x,136,42,34)).join('')+r('M86 120H310V127H86Z','#7a5238')
+ };
+ A.orchard=()=>A.ranch();
+ const t={farm:'<path d="M0 188H400V250H0Z" fill="#8aa356"/>'+[0,1,2].map(i=>`<path d="M0 ${206+i*17}H400" stroke="#4d6a2e" stroke-width="${7+i*2}" stroke-dasharray="${16+i*6} 7"/>`).join(''),
+  water:'<path d="M0 174H400V196H0Z" fill="#5d8a4a"/><path d="M0 194H400V250H0Z" fill="#1b7c82"/><path d="M180 180h22l16 46h-44z" fill="#8a6044"/><path d="M130 222H264V231H130Z" fill="#7a5238"/><path d="M286 212H366C360 228 352 230 346 230H300Z" fill="#fff"/><path d="M306 212L316 198H342L348 212Z" fill="#c41e3d"/><path d="M30 214H100M60 232H110M280 240H370" stroke="#fff" opacity=".35" stroke-width="3"/>',
+  orchard:'<path d="M0 198H400V250H0Z" fill="#8fb35f"/>'+[30,100,170,240,310,380].map(x=>`<path d="M${x-3} 246v-20h6v20z" fill="#6b4a33"/><circle cx="${x}" cy="216" r="21" fill="#4d7d42"/><g fill="#c41e3d"><circle cx="${x-8}" cy="212" r="4"/><circle cx="${x+7}" cy="208" r="4"/><circle cx="${x+4}" cy="223" r="4"/></g>`).join('')}[h.art]||'<path d="M0 198H400V250H0Z" fill="#8fb35f"/><path d="M0 230H400V250H0Z" fill="#c9cfc8"/><path d="M84 212C96 196 112 200 118 206C128 198 142 202 144 212Z" fill="#4d7d42"/>';
+ return `<svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of ${h.name}"><path d="M0 0H400V250H0Z" fill="${h.sky}"/><circle cx="48" cy="44" r="20" fill="#fff" opacity=".7"/><path d="M0 168C90 140 170 162 250 150S360 148 400 158V210H0Z" fill="#7fa79a" opacity=".55"/>${h.art=='farm'?t:''}${A[h.art]()}${h.art=='farm'?'':t}</svg>`;
+}
+
+let fav=new Set,only=false;
+try{fav=new Set(JSON.parse(localStorage.getItem('fav')||'[]'))}catch{}
+const facts=h=>`${h.beds} bed · ${h.baths} bath · ${h.sqft.toLocaleString('en-US')} sq ft`;
+function draw(){
+ const a=$('f-area').value,t=$('f-type').value,p=+$('f-price').value||Infinity,b=+$('f-beds').value,s=$('f-sort').value;
+ const L=HOMES.filter(h=>(!a||h.area==a)&&(!t||h.type==t)&&h.price<=p&&h.beds>=b&&(!only||fav.has(h.id))).sort((x,y)=>s=='up'?x.price-y.price:s=='down'?y.price-x.price:y.sqft-x.sqft);
+ $('count').textContent=L.length+(L.length==1?' home':' homes');
+ $('saved').textContent=`${only?'Show all':'Saved'} (${only?HOMES.length:fav.size})`;$('saved').setAttribute('aria-pressed',only);
+ $('list').innerHTML=L.map(h=>`<article class="home">${art(h)}<button class="heart" data-fav="${h.id}" aria-pressed="${fav.has(h.id)}" aria-label="Save ${h.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 11 3 8a4.5 4.5 0 0 1 9-1a4.5 4.5 0 0 1 9 1c0 3-2 7-9 12Z"/></svg></button><h3><button data-open="${h.id}">${h.name}</button></h3><div class="price">${usd(h.price)}</div><div>${facts(h)}</div><div class="note">${h.area} · ${h.type}</div></article>`).join('')||`<div class="none"><p>${only&&!fav.size?'You haven’t saved any homes yet. Tap the heart on a home to keep it here.':'No homes match. Try a higher price, fewer bedrooms or another area.'}</p><button data-reset>Show all homes</button></div>`;
+}
+function reset(){only=false;for(const i of['f-area','f-type','f-price','f-beds'])$(i).value='';draw()}
+const goTo=i=>$(i).scrollIntoView();
+for(const i of['f-area','f-type','f-price','f-beds','f-sort'])$(i).addEventListener('change',draw);
+$('saved').onclick=()=>{only=!only;draw()};$('clear').onclick=reset;
+$('find').onsubmit=e=>{e.preventDefault();reset();for(const k of['area','price','beds'])$('f-'+k).value=$('h-'+k).value;draw();goTo('homes')};
+
+const pay=(loan,rate,years)=>{const r=rate/1200,n=years*12;return r?loan*r/(1-(1+r)**-n):loan/n};
+$('list').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if('reset'in b.dataset)return reset();
+ if(b.dataset.fav){const i=+b.dataset.fav;fav.has(i)?fav.delete(i):fav.add(i);try{localStorage.setItem('fav',JSON.stringify([...fav]))}catch{}draw();document.querySelector(`[data-fav="${i}"]`)?.focus();return}
+ const h=HOMES.find(x=>x.id==b.dataset.open);if(!h)return;
+ $('dlg').innerHTML=`${art(h)}<div class="body"><h2 id="d-title">${h.name}</h2><div class="price">${usd(h.price)}</div><p>${h.text}</p><dl class="facts">${[['Area',h.area],['Type',h.type],['Size',h.sqft.toLocaleString('en-US')+' sq ft'],['Bedrooms',h.beds],['Bathrooms',h.baths],['Built',h.year],['Lot',h.lot],['Price per sq ft',usd(h.price/h.sqft)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><p class="note">Sample listing.</p><div class="row" style="justify-content:start"><button id="d-ask">Ask about this home</button><button class="plain" id="d-cost">Monthly cost</button><button class="plain" id="d-close">Close</button></div></div>`;
+ $('d-close').onclick=()=>$('dlg').close();
+ $('d-cost').onclick=()=>{$('dlg').close();$('m-price').value=h.price;calc();goTo('costs')};
+ $('d-ask').onclick=()=>{$('dlg').close();$('c-goal').value='Buy a home';$('c-msg').value=`I’d like to know more about the ${h.name} in ${h.area}, listed at ${usd(h.price)}.`;goTo('contact');$('c-name').focus({preventScroll:true})};
+ $('dlg').showModal();$('dlg').scrollTop=0;
+};
+$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+
+$('towns').innerHTML=TOWNS.map(([n,m,t])=>{const c=HOMES.filter(h=>h.area==n).length;return `<div class="town"><h3>${n}</h3><div class="dist"><i style="width:${m?m/25*62:3}%"></i>${m?m+' miles':'Start here'}</div><p>${t}</p><button data-town="${n}" aria-label="See homes in ${n}">${c} ${c==1?'home':'homes'}</button></div>`}).join('');
+$('towns').onclick=e=>{const n=e.target.dataset.town;if(n){reset();$('f-area').value=n;draw();goTo('homes')}};
+
+const parts=(id,a,total)=>$(id).innerHTML=a.map(([k,v])=>`<div><span>${k}</span><span><i style="width:${total>0?Math.max(0,Math.min(100,v/total*100)):0}%"></i></span><b>${usd(v)}</b></div>`).join('');
+const num=i=>Math.max(0,+$(i).value||0);
+function calc(){
+ const p=num('m-price'),d=Math.min(100,num('m-down')),l=pay(p*(1-d/100),num('m-rate'),num('m-years')),t=p*num('m-tax')/1200,i=num('m-ins'),h=num('m-hoa'),T=l+t+i+h;
+ $('m-total').textContent=usd(T)+' a month';
+ parts('m-parts',[['Loan payment',l],['Property tax',t],['Insurance',i],['HOA, Mello-Roos',h]],T);
+ $('m-note').textContent=`${usd(p*d/100)} down, before closing costs. The rate is an example, not a quote.`+(d<20?' With less than 20% down, most loans add mortgage insurance, which isn’t included.':'');
+ const s=num('s-price'),o=num('s-owe'),f=s*num('s-fee')/100,c=s*num('s-close')/100,x=num('s-fix'),K=s-o-f-c-x;
+ $('s-total').textContent=K<0?usd(-K)+' short':usd(K)+' to you';
+ parts('s-parts',[['Loan payoff',o],['Agent fees',f],['Closing costs',c],['Repairs, credits',x]],s);
+}
+$('costs').addEventListener('input',calc);
+
+$('write').onsubmit=async e=>{
+ e.preventDefault();
+ const v=i=>$(i).value.trim(),msg=`From: ${v('c-name')}\nReach me at: ${v('c-reach')}\nI want to: ${v('c-goal')}\n\n${v('c-msg')}`;
+ $('result').hidden=false;$('sent').textContent=msg;$('sent').hidden=$('copy').hidden=false;
+ if(!FORM_ENDPOINT){$('status').textContent='Not sent: this form isn’t connected to an inbox yet. You can copy your message below.';return}
+ $('status').textContent='Sending…';
+ try{const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({name:v('c-name'),contact:v('c-reach'),goal:v('c-goal'),message:v('c-msg')})});if(!r.ok)throw 0;$('status').textContent='Message sent. Thank you.';$('sent').hidden=$('copy').hidden=true;$('write').reset()}
+ catch{$('status').textContent='The message didn’t go through. Copy it below and email or call us.'}
+};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sent').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy it'}};
+draw();calc();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
